@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renardo, le jeu de dés et de bluff</title>
+<meta name="description" content="Cinq dés sous un gobelet, des potes autour de la table, et quelqu'un qui ment. Gratuit, dans le navigateur.">
+<meta property="og:title" content="Renardo">
+<meta property="og:description" content="Cinq dés sous un gobelet, et quelqu'un ment. On joue ?">
+<meta property="og:image" content="fond.jpg">
+<meta name="theme-color" content="#050403">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23f5cd5f' d='M0 1h1v1h-1zM15 1h1v1h-1zM0 2h2v1h-2zM14 2h2v1h-2zM0 3h3v1h-3zM13 3h3v1h-3zM0 4h4v1h-4zM12 4h4v1h-4zM0 5h16v1h-16zM0 6h16v1h-16zM0 7h16v1h-16zM0 8h3v1h-3zM5 8h6v1h-6zM13 8h3v1h-3zM0 9h4v1h-4zM6 9h4v1h-4zM12 9h4v1h-4zM1 10h14v1h-14zM2 11h12v1h-12zM3 12h10v1h-10zM5 13h6v1h-6zM6 14h1v1h-1zM9 14h1v1h-1zM7 15h2v1h-2z'/%3E%3C/svg%3E">
+<style>
+:root { --nuit:#000; --bois:#5d3524; --bois-sombre:#1c100b; --or:#f5cd5f; --creme:#f2e8d1; --gris:#b3a48f;
+  --rouge:#b8211f; --bleu:#296bd1; --vert:#298533; --jaune:#ebb829; --violet:#9e38ad; }
+* { box-sizing:border-box; margin:0; }
+body { background:var(--nuit); color:var(--creme); font:18px/1.6 "Trebuchet MS","Segoe UI",system-ui,sans-serif; }
+svg { shape-rendering:crispEdges; }
+a { color:var(--or); }
+.hero { min-height:100svh; display:flex; flex-direction:column; align-items:center; text-align:center; padding:3svh 20px 32px;
+  background:linear-gradient(transparent 78%, var(--nuit)), url(fond.jpg) center top 9svh / cover no-repeat; }
+.hero .tete { width:clamp(64px,13svh,120px); aspect-ratio:1; color:var(--or); }
+h1 { font-size:clamp(3rem,min(11vw,15svh),7rem); line-height:1; letter-spacing:.06em; color:var(--or); font-weight:800; margin-top:1.5svh; }
+.hero p { font-size:clamp(1.05rem,2.4vw,1.35rem); max-width:42em; margin-top:1.5svh; text-wrap:balance; text-shadow:0 0 14px #000,0 0 4px #000; }
+.jouer { display:inline-block; background:var(--or); color:#24150b; font-weight:800; font-size:1.35rem; text-decoration:none;
+  padding:.65em 2.2em; border-radius:8px; box-shadow:0 5px 0 #a47a1d; }
+.jouer:hover { background:#ffdf86; }
+.jouer:active { transform:translateY(4px); box-shadow:0 1px 0 #a47a1d; }
+:focus-visible { outline:3px solid #fff; outline-offset:4px; }
+.hero .jouer { margin-top:auto; }
+.hero small { color:var(--creme); margin-top:16px; font-size:.95rem; text-shadow:0 0 6px #000; }
+main { max-width:900px; margin:0 auto; padding:24px 20px 80px; }
+section { padding:56px 0 0; }
+h2 { font-size:clamp(1.6rem,4vw,2.2rem); line-height:1.2; color:var(--or); margin-bottom:.6em; text-wrap:balance; }
+section > p { max-width:38em; }
+p + p { margin-top:.8em; }
+.de { width:46px; height:46px; vertical-align:middle; flex:none; }
+.b { fill:color-mix(in srgb, var(--c) 68%, #000); } .f { fill:var(--c); }
+.p { fill:var(--points, var(--creme)); } .r { fill:var(--points, var(--or)); }
+.rouge { --c:var(--rouge); } .bleu { --c:var(--bleu); } .vert { --c:var(--vert); } .violet { --c:var(--violet); }
+.jaune { --c:var(--jaune); --points:#291a0f; }
+.main { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0; }
+.main .de { width:clamp(48px,13vw,74px); height:auto; aspect-ratio:1; }
+.annonces { list-style:none; padding:0; margin-top:20px; display:grid; gap:12px; }
+.annonces li { background:var(--bois-sombre); border-radius:8px; padding:14px 18px; display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; }
+.annonces b { font-size:1.5rem; min-width:2.6em; font-variant-numeric:tabular-nums; }
+.annonces span { flex:1 1 15em; color:var(--gris); }
+.jokers { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; margin-top:8px; }
+.jokers div { background:var(--bois); border-radius:10px; padding:22px 24px; }
+h3 { font-size:1.3rem; margin-bottom:.3em; }
+ol { padding-left:1.3em; max-width:38em; }
+ol li { padding-left:.4em; margin-bottom:.6em; }
+ol li::marker { color:var(--or); font-weight:800; }
+.fin { text-align:center; padding-top:72px; }
+@media (max-width:700px) and (orientation:portrait) { .hero { background-size:auto 62%,auto 62%; background-position:center bottom; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="renard" viewBox="0 0 16 16"><path fill="currentColor" d="M0 1h1v1h-1zM15 1h1v1h-1zM0 2h2v1h-2zM14 2h2v1h-2zM0 3h3v1h-3zM13 3h3v1h-3zM0 4h4v1h-4zM12 4h4v1h-4zM0 5h16v1h-16zM0 6h16v1h-16zM0 7h16v1h-16zM0 8h3v1h-3zM5 8h6v1h-6zM13 8h3v1h-3zM0 9h4v1h-4zM6 9h4v1h-4zM12 9h4v1h-4zM1 10h14v1h-14zM2 11h12v1h-12zM3 12h10v1h-10zM5 13h6v1h-6zM6 14h1v1h-1zM9 14h1v1h-1zM7 15h2v1h-2z"/></symbol><symbol id="d1" viewBox="0 0 20 20"><path class="b" d="M0 0h20v20H0z"/><path class="f" d="M1 1h18v18H1z"/><path class="r" d="M2 3h1v1h-1zM17 3h1v1h-1zM2 4h2v1h-2zM16 4h2v1h-2zM2 5h3v1h-3zM15 5h3v1h-3zM2 6h4v1h-4zM14 6h4v1h-4zM2 7h16v1h-16zM2 8h16v1h-16zM2 9h16v1h-16zM2 10h3v1h-3zM7 10h6v1h-6zM15 10h3v1h-3zM2 11h4v1h-4zM8 11h4v1h-4zM14 11h4v1h-4zM3 12h14v1h-14zM4 13h12v1h-12zM5 14h10v1h-10zM7 15h6v1h-6zM8 16h1v1h-1zM11 16h1v1h-1zM9 17h2v1h-2z"/></symbol><symbol id="d2" viewBox="0 0 20 20"><path class="b" d="M0 0h20v20H0z"/><path class="f" d="M1 1h18v18H1z"/><path class="p" d="M4 3h2v1h1v2h-1v1h-2v-1h-1v-2h1zM14 13h2v1h1v2h-1v1h-2v-1h-1v-2h1z"/></symbol><symbol id="d3" viewBox="0 0 20 20"><path class="b" d="M0 0h20v20H0z"/><path class="f" d="M1 1h18v18H1z"/><path class="p" d="M4 3h2v1h1v2h-1v1h-2v-1h-1v-2h1zM9 8h2v1h1v2h-1v1h-2v-1h-1v-2h1zM14 13h2v1h1v2h-1v1h-2v-1h-1v-2h1z"/></symbol><symbol id="d4" viewBox="0 0 20 20"><path class="b" d="M0 0h20v20H0z"/><path class="f" d="M1 1h18v18H1z"/><path class="p" d="M4 3h2v1h1v2h-1v1h-2v-1h-1v-2h1zM14 3h2v1h1v2h-1v1h-2v-1h-1v-2h1zM4 13h2v1h1v2h-1v1h-2v-1h-1v-2h1zM14 13h2v1h1v2h-1v1h-2v-1h-1v-2h1z"/></symbol><symbol id="d5" viewBox="0 0 20 20"><path class="b" d="M0 0h20v20H0z"/><path class="f" d="M1 1h18v18H1z"/><path class="p" d="M4 3h2v1h1v2h-1v1h-2v-1h-1v-2h1zM14 3h2v1h1v2h-1v1h-2v-1h-1v-2h1zM9 8h2v1h1v2h-1v1h-2v-1h-1v-2h1zM4 13h2v1h1v2h-1v1h-2v-1h-1v-2h1zM14 13h2v1h1v2h-1v1h-2v-1h-1v-2h1z"/></symbol><symbol id="d6" viewBox="0 0 20 20"><path class="b" d="M0 0h20v20H0z"/><path class="f" d="M1 1h18v18H1z"/><path class="p" d="M4 3h2v1h1v2h-1v1h-2v-1h-1v-2h1zM14 3h2v1h1v2h-1v1h-2v-1h-1v-2h1zM4 8h2v1h1v2h-1v1h-2v-1h-1v-2h1zM14 8h2v1h1v2h-1v1h-2v-1h-1v-2h1zM4 13h2v1h1v2h-1v1h-2v-1h-1v-2h1zM14 13h2v1h1v2h-1v1h-2v-1h-1v-2h1z"/></symbol></svg>
+<header class="hero">
+  <svg class="tete" aria-hidden="true"><use href="#renard"/></svg>
+  <h1>RENARDO</h1>
+  <p>Cinq dés sous ton gobelet, des potes autour de la table, et quelqu'un qui ment.</p>
+  <a class="jouer" href="jouer.html">Jouer</a>
+  <small>Gratuit, sur ordi et sur téléphone, rien à installer</small>
+</header>
+<main>
+  <section>
+    <h2>Toi seul vois tes dés</h2>
+    <div class="main"><svg class="de rouge" role="img" aria-label="4"><use href="#d4"/></svg><svg class="de rouge" role="img" aria-label="renard"><use href="#d1"/></svg><svg class="de rouge" role="img" aria-label="4"><use href="#d4"/></svg><svg class="de rouge" role="img" aria-label="6"><use href="#d6"/></svg><svg class="de rouge" role="img" aria-label="2"><use href="#d2"/></svg></div>
+    <p>À ton tour, tu annonces combien de dés d'une même face il y a <strong>sur toute la table</strong>. Le suivant monte l'annonce, ou il crie <strong>menteur !</strong></p>
+    <p>Tous les gobelets se lèvent et on compte. Celui qui a tort perd un dé. Le dernier à en avoir gagne.</p>
+  </section>
+  <section>
+    <h2>Le renard compte pour tout</h2>
+    <p>Il remplace le 1 et s'ajoute à n'importe quelle annonce. Ici, avec deux 4 et un renard, tu as déjà trois 4 dans ta main.</p>
+    <ul class="annonces">
+      <li><b>5 × </b><svg class="de bleu" role="img" aria-label="4"><use href="#d4"/></svg><span>Une annonce normale. Tu montes le nombre, ou la face.</span></li>
+      <li><b>3 × </b><svg class="de vert" role="img" aria-label="renard"><use href="#d1"/></svg><span>Pour passer aux renards, on divise par 2, arrondi au-dessus.</span></li>
+      <li><b>7 × </b><svg class="de violet" role="img" aria-label="4"><use href="#d4"/></svg><span>Pour revenir aux chiffres, on double et on ajoute 1.</span></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Un joker par joueur, et il change à chaque partie</h2>
+    <div class="jokers">
+      <div><h3>Regard</h3><p>Tu regardes en secret un dé chez quelqu'un. Tout le monde sait que tu as regardé, personne ne sait ce que tu as vu.</p></div>
+      <div><h3>Regard inversé</h3><p>Toute la table voit un dé, sauf toi. Les autres te racontent ce qu'ils veulent. À toi de savoir qui ment.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Jouer entre potes</h2>
+    <ol>
+      <li>Clique sur <strong>Jouer</strong>, puis <strong>Multi</strong> et <strong>Créer une partie</strong>.</li>
+      <li>Envoie le code à 4 lettres à tes potes. Ils ouvrent ce site et le tapent dans <strong>Rejoindre</strong>.</li>
+      <li>Lancez un appel vocal à côté, c'est là que les mensonges deviennent drôles.</li>
+    </ol>
+    <p>De 3 à 5 joueurs. S'il manque du monde, des IA prennent les places vides. La première connexion peut prendre une minute, le temps que le serveur se réveille.</p>
+  </section>
+  <p class="fin"><a class="jouer" href="jouer.html">Jouer à Renardo</a></p>
+</main>
+</body>
+</html>
