@@ -46,6 +46,7 @@ p + p { margin-top:.8em; }
 .annonces b { font-size:1.5rem; min-width:2.6em; font-variant-numeric:tabular-nums; }
 .annonces span { flex:1 1 15em; color:var(--gris); }
 .jokers { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; margin-top:8px; }
+.suite { margin-top:18px; }
 .jokers div { background:var(--bois); border-radius:10px; padding:22px 24px; }
 h3 { font-size:1.3rem; margin-bottom:.3em; }
 ol { padding-left:1.3em; max-width:38em; }
@@ -81,10 +82,19 @@ ol li::marker { color:var(--or); font-weight:800; }
     </ul>
   </section>
   <section>
-    <h2>Un joker par joueur, et il change à chaque partie</h2>
+    <h2>Trois jokers pour semer le doute</h2>
     <div class="jokers">
       <div><h3>Regard</h3><p>Tu regardes en secret un dé chez quelqu'un. Tout le monde sait que tu as regardé, personne ne sait ce que tu as vu.</p></div>
       <div><h3>Regard inversé</h3><p>Toute la table voit un dé, sauf toi. Les autres te racontent ce qu'ils veulent. À toi de savoir qui ment.</p></div>
+      <div><h3>Vol</h3><p>Un dé d'un autre joueur passe sous ton gobelet, sans que rien ne soit annoncé. Mais il garde sa couleur, et ça se verra à la révélation.</p></div>
+    </div>
+    <p class="suite">En Classique, tout le monde a le même joker, tiré au hasard. À deux joueurs, ils disparaissent&nbsp;: place au duel.</p>
+  </section>
+  <section>
+    <h2>Deux façons de jouer</h2>
+    <div class="jokers">
+      <div><h3>Classique</h3><p>5 dés chacun, de 3 à 8 joueurs. On apprend en une manche.</p></div>
+      <div><h3>Bac à sable</h3><p>De 1 à 10 dés, jusqu'à 3 jokers chacun, avec ou sans renards. Et la <strong>Perte infernale</strong>&nbsp;: à chaque manche, on tire au sort combien de dés va perdre celui qui a tort. Parfois, c'est la mort subite.</p></div>
     </div>
   </section>
   <section>
@@ -94,7 +104,7 @@ ol li::marker { color:var(--or); font-weight:800; }
       <li>Envoie le code à 4 lettres à tes potes. Ils ouvrent ce site et le tapent dans <strong>Rejoindre</strong>.</li>
       <li>Lancez un appel vocal à côté, c'est là que les mensonges deviennent drôles.</li>
     </ol>
-    <p>De 3 à 5 joueurs. S'il manque du monde, des IA prennent les places vides. La première connexion peut prendre une minute, le temps que le serveur se réveille.</p>
+    <p>De 3 à 8 joueurs, sur ordi et sur téléphone. S'il manque du monde, des IA prennent les places vides. La première connexion peut prendre une minute, le temps que le serveur se réveille.</p>
   </section>
   <p class="fin"><a class="jouer" href="jouer.html">Jouer à Renardo</a></p>
 </main>
