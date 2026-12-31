@@ -92,14 +92,17 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="jouer.icon.png" />
 <link rel="apple-touch-icon" href="jouer.apple-touch-icon.png"/>
+<meta property="og:title" content="Rejoins ma partie de Renardo"><meta property="og:description" content="Cinq dés sous un gobelet, et quelqu'un ment. On joue ?"><meta property="og:image" content="https://thaumasse.github.io/Renardo1/fond.jpg">
 <script>
 // Le moteur du jeu est range compresse (GitHub refuse les fichiers trop lourds) : on le decompresse a l'arrivee
 (function () {
   var normal = window.fetch.bind(window);
   window.fetch = function (adresse, options) {
     var texte = String((adresse && adresse.url) || adresse);
-    if (!/jouer\.wasm(\?|$)/.test(texte)) return normal(adresse, options);
-    return normal('jouer.moteur', options).then(function (r) {
+    // no-cache : le navigateur verifie toujours s'il existe une version plus recente
+    var frais = Object.assign({}, options, { cache: 'no-cache' });
+    if (!/jouer\.wasm(\?|$)/.test(texte)) return normal(adresse, frais);
+    return normal('jouer.moteur', frais).then(function (r) {
       if (!r.ok) return r;
       return new Response(r.body.pipeThrough(new DecompressionStream('gzip')), { status: 200, headers: { 'Content-Type': 'application/wasm' } });
     });
@@ -148,7 +151,7 @@ body {
 
 		<script src="jouer.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"jouer","experimentalVK":false,"fileSizes":{"jouer.pck":89772,"jouer.wasm":38057390},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"jouer","experimentalVK":false,"fileSizes":{"jouer.pck":100412,"jouer.wasm":38057390},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
